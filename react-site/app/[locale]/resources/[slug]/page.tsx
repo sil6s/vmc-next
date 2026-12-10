@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { formatReviewDate, lastReviewedDate } from "@/lib/review-date";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { prebuiltSlugsForLocale } from "@/lib/i18n";
 import type { ReactNode } from "react";
 import { PortableText, type PortableTextBlock, type PortableTextComponents } from "next-sanity";
 import ReactMarkdown, { type Components } from "react-markdown";
@@ -160,7 +161,7 @@ const fallbackRelatedCards: RelatedCardItem[] = [
     date: "2026-02-10",
     category: "Cat Care",
     excerpt: "Simple carrier, travel, and appointment-prep tips for a calmer veterinary visit.",
-    image: "/images/cat-closeup-hero.png",
+    image: "/images/cat-closeup-hero.jpg",
     imageAlt: "Cat receiving gentle veterinary care"
   }
 ];
@@ -229,7 +230,7 @@ async function resolveMarkdownBody(post: BlogPost) {
   if (post.contentMode !== "advanced" || !post.bodyMarkdownFileUrl) return undefined;
 
   try {
-    const response = await fetch(post.bodyMarkdownFileUrl, { next: { revalidate: 30 } });
+    const response = await fetch(post.bodyMarkdownFileUrl, { next: { revalidate: 600 } });
     if (!response.ok) return undefined;
     return await response.text();
   } catch {
@@ -1007,9 +1008,9 @@ function BottomCTASection() {
 // Re-render at least every 6 hours so the "Reviewed" date stays current (see src/lib/review-date.ts).
 export const revalidate = 21600;
 
-export async function generateStaticParams() {
-  const slugs = await getBlogSlugs();
-  return slugs.map((slug) => ({ slug }));
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  const { locale } = params;
+  return prebuiltSlugsForLocale(locale, await getBlogSlugs(), (slug) => `/resources/${slug}/`);
 }
 
 /** Parses "### Question" + answer blocks from an article's FAQ markdown for FAQPage structured data. */

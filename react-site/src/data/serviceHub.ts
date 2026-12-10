@@ -265,7 +265,7 @@ export const serviceHubServices: ServiceDetail[] = [
     metaDescription: "Start puppy or kitten care with exams, vaccines, prevention, and practical guidance at Veterinary Medical Centers in Northern Kentucky.",
     heroTitle: "Puppy & Kitten Veterinary Care in Northern Kentucky",
     heroDescription: "New puppies and kittens need a strong start, and our team helps you understand exams, vaccines, prevention, nutrition, behavior, and early health planning.",
-    heroImage: "/images/cat-closeup-hero.png",
+    heroImage: "/images/cat-closeup-hero.jpg",
     heroImageAlt: "Kitten veterinary care in Northern Kentucky",
     overviewText: [
       "A first puppy or kitten visit is about more than vaccines. It is a chance to confirm your pet's health, review records, answer early questions, and set up a realistic plan for prevention and growth.",

@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { prebuiltSlugsForLocale } from "@/lib/i18n";
 import { GuidePage } from "@/components/sections/GuidePage";
 import { getGuide, guides } from "@/data/guides";
 import { pageMetadata } from "@/lib/metadata";
 
 type Params = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
 // Re-render every 6 hours so the "Last reviewed" date stays current (see src/lib/review-date.ts).
 export const revalidate = 21600;
 
-export function generateStaticParams() {
-  return guides.map((guide) => ({ slug: guide.slug }));
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  const { locale } = params;
+  return prebuiltSlugsForLocale(locale, guides.map((guide) => guide.slug), (slug) => `/guides/${slug}/`);
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

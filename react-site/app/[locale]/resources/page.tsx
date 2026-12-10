@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { BookOpenText, CalendarCheck, Heart, Pill, Stethoscope } from "lucide-react";
 import { FAQSection } from "@/components/sections/FAQSection";

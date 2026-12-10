@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, Clock, FileText, MapPin, MessageCircle, Phone, Sparkles } from "lucide-react";
 import { onlineHelpLocations, onlineHelpPath, type OnlineHelpLocationSlug } from "@/lib/online-help";

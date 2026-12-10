@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { prebuiltSlugsForLocale } from "@/lib/i18n";
 import { ArrowRight, BookOpenText, CalendarDays, Stethoscope } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -27,9 +28,9 @@ function displayDate(date?: string) {
   return new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" }).format(parsed);
 }
 
-export async function generateStaticParams() {
-  const slugs = await getAuthorSlugs();
-  return slugs.map((slug) => ({ slug }));
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  const { locale } = params;
+  return prebuiltSlugsForLocale(locale, await getAuthorSlugs(), (slug) => `/resources/authors/${slug}/`);
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

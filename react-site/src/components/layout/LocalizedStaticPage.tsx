@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { ArrowRight, CalendarCheck, FileText, MapPin, PawPrint, Phone, Stethoscope } from "lucide-react";
 import { localizedStaticPages } from "@/data/localized-static-pages";
@@ -12,7 +12,7 @@ import { CommunicationSupportNotice } from "@/components/layout/CommunicationSup
 
 const pageVisuals: Record<string, { hero: string; heroAlt: string; sections: readonly string[] }> = {
   "/": {
-    hero: "/images/cat-closeup-hero.png",
+    hero: "/images/cat-closeup-hero.jpg",
     heroAlt: "Cat receiving a gentle veterinary exam at Veterinary Medical Centers",
     sections: ["/images/veterinary-care-hero.jpg", "/images/vet-stock2.jpg", "/images/fort-thomas-clinic.jpg"]
   },

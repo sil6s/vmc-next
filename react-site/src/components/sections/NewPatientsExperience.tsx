@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import type * as React from "react";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import {

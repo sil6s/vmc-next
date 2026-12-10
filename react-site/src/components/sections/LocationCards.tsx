@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { locations } from "@/data/locations";
 import { site } from "@/data/site";

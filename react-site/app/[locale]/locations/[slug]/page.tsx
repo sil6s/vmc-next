@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { prebuiltSlugsForLocale } from "@/lib/i18n";
 import { BadgeCheck, Building2, Car, CheckCircle, Clock, ExternalLink, Heart, HeartHandshake, HeartPulse, MapPin, MessageSquareText, Navigation, Phone, ShieldCheck, Sparkles, Star, Stethoscope, PawPrint, UsersRound } from "lucide-react";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
 import { CTASection } from "@/components/sections/CTASection";
@@ -63,14 +64,14 @@ function renderHeadlineAccent(headline: string, accent: string) {
   );
 }
 
-export function generateStaticParams() {
-  const locationSlugs = locations.map((location) => ({ slug: location.slug }));
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  const { locale } = params;
+  const locationSlugs = locations.map((location) => location.slug);
   // vet-near-cincinnati-oh has its own dedicated page in app/locations/vet-near-cincinnati-oh/.
   const landingSlugs = cityLandings.map((page) => page.slug);
   const citySlugs = getCityPageSlugs()
-    .filter((slug) => slug !== "vet-near-cincinnati-oh" && !landingSlugs.includes(slug))
-    .map((slug) => ({ slug }));
-  return [...locationSlugs, ...landingSlugs.map((slug) => ({ slug })), ...citySlugs];
+    .filter((slug) => slug !== "vet-near-cincinnati-oh" && !landingSlugs.includes(slug));
+  return prebuiltSlugsForLocale(locale, [...locationSlugs, ...landingSlugs, ...citySlugs], (slug) => `/locations/${slug}/`);
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

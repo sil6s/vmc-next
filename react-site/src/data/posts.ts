@@ -50,7 +50,7 @@ export const posts: Post[] = [
     date: "2026-02-10",
     category: "Cat Care",
     excerpt: "Simple steps that make carrier training, travel, and veterinary visits easier for cats.",
-    featuredImage: "/images/cat-closeup-hero.png",
+    featuredImage: "/images/cat-closeup-hero.jpg",
     featuredImageAlt: "Close-up of a cat for a less stressful vet visit guide",
     author: {
       name: "Veterinary Medical Centers Team",

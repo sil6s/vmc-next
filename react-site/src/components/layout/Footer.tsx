@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/layout/Logo";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import { navigation, utilityNavigation } from "@/data/navigation";
 import { site } from "@/data/site";
 import type { PublicLocation } from "@/lib/settings/public";

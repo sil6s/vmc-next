@@ -74,6 +74,20 @@ export function isLocalizedStaticPath(pathname: string) {
   );
 }
 
+/**
+ * Which slugs to pre-render at build time for a language. English gets all of them.
+ * Other languages only get pages that are actually translated; the rest are English
+ * copies with a banner, so they are rendered on first visit and then cached instead
+ * of being built (and periodically rebuilt) for every language.
+ */
+export function prebuiltSlugsForLocale(locale: string, slugs: string[], pathForSlug: (slug: string) => string) {
+  if (locale === defaultLocale) return slugs.map((slug) => ({ slug }));
+  const translated = slugs.filter((slug) => isLocalizedStaticPath(pathForSlug(slug)));
+  // Next 16 stops pre-rendering a route for every language if any language returns an
+  // empty list, so keep one page per language in that case.
+  return (translated.length ? translated : slugs.slice(0, 1)).map((slug) => ({ slug }));
+}
+
 export function isExactStructureLocalizedPath(pathname: string) {
   const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
   return exactStructureLocalizedPaths.includes(normalized as (typeof exactStructureLocalizedPaths)[number]) || normalized.startsWith("/services/");

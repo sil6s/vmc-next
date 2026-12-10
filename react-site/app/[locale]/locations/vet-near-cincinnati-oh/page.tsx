@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { Car, Clock, Heart, HeartHandshake, MapPin, Navigation, ParkingCircle, Stethoscope, Trees, UsersRound } from "lucide-react";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";

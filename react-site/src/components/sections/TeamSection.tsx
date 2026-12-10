@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUpRight, Cat, Crown } from "lucide-react";

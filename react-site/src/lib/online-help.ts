@@ -38,7 +38,7 @@ export const onlineHelpLocations: Record<
     seoTitle: "Fort Thomas Online Help | Veterinary Medical Center",
     description:
       "Connect with Veterinary Medical Center of Fort Thomas for appointments, refills, records, virtual consultations, and non-urgent care-team messages.",
-    heroImage: "/images/cat-closeup-hero.png",
+    heroImage: "/images/cat-closeup-hero.jpg",
     heroImageAlt: "Calm cat resting during a veterinary visit"
   },
   independence: {

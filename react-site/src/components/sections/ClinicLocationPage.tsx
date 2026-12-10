@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import {
   BadgeCheck, Calendar, Car, Cat, Clock, HandHeart, Heart, Home, Map, MapPin, Navigation, ParkingCircle,
