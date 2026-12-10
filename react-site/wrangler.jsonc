@@ -2,7 +2,8 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   // Must match the Worker created in the Cloudflare dashboard (Workers Builds deploys to it).
   "name": "vmc-next",
-  "main": ".open-next/worker.js",
+  // cf-worker.js wraps the generated .open-next/worker.js (adds cache headers to resized images).
+  "main": "cf-worker.js",
   "compatibility_date": "2026-12-10",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "upload_source_maps": true,
@@ -20,6 +21,10 @@
   ],
   // Cloudflare Images resizes local /images/* files for next/image (Sanity images use Sanity's CDN).
   "images": { "binding": "IMAGES" },
+  // Workers Cache: serve responses from Cloudflare's edge per their Cache-Control
+  // headers (pages, resized images, static files). Each deploy starts a fresh cache.
+  // Note: with this on, static file requests also count toward the Workers request quota.
+  "cache": { "enabled": true },
   "observability": { "enabled": true },
   "workers_dev": true,
   "preview_urls": true
