@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker created in the Cloudflare dashboard (Workers Builds deploys to it).
+  "name": "vmc-next",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-10",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "upload_source_maps": true,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Lets the Worker call itself to refresh cached pages in the background.
+    { "binding": "WORKER_SELF_REFERENCE", "service": "vmc-next" }
+  ],
+  "r2_buckets": [
+    // Cache for pre-rendered pages and their periodic refreshes (see open-next.config.ts).
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "vmc-next-cache" }
+  ],
+  // Cloudflare Images resizes local /images/* files for next/image (Sanity images use Sanity's CDN).
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true }
+}
