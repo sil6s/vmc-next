@@ -92,7 +92,9 @@ type SanityServiceDetail = SanityServiceCard & {
   schemaType?: string;
 };
 
-const options = { next: { revalidate: 30 } };
+// Pages are pre-rendered; Sanity edits show up within 10 minutes, or right away
+// when the Sanity webhook calls /api/sanity/revalidate.
+const options = { next: { revalidate: 600 } };
 
 function normalizeCta(cta?: SanityCta) {
   return cta?.label && cta.href ? { label: cta.label, href: cta.href } : undefined;

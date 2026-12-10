@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
+import { retiredBlogRedirects } from "./src/data/blogRedirects";
+import { locales } from "./src/lib/i18n";
+
+const prefixedLocales = locales.filter((locale) => locale !== "en").join("|");
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
   images: {
     formats: ["image/webp"],
+    // Site images and Sanity image URLs don't change in place, so keep each optimized
+    // size for 31 days instead of re-encoding it every few hours.
+    minimumCacheTTL: 2678400,
     // Include common phone widths so mobile images do not default to a much larger source.
     deviceSizes: [360, 390, 420, 640, 750, 828, 1080, 1200, 1920],
     remotePatterns: [
@@ -31,7 +38,7 @@ const nextConfig: NextConfig = {
       },
       {
         // Prevent indexing of admin/auth and online request routes
-        source: "/(dashboard|login|not-authorized|studio|online-help)(.*)",
+        source: "/(online-help)(.*)",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow" }
         ]
@@ -50,8 +57,46 @@ const nextConfig: NextConfig = {
         : [])
     ];
   },
+  // Public pages live in app/[locale]/. English URLs have no prefix, so they are
+  // rewritten to /en/... before routing; /es/, /fr/, /hi/ and /zh/ URLs match directly.
+  // API routes, Next internals, metadata routes and files in /public are left alone.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/en/" },
+        {
+          source: `/:path((?!(?:en|${prefixedLocales}|api|_next)(?:/|$))(?!.*\\.[a-zA-Z0-9]+$).*)`,
+          destination: "/en/:path"
+        }
+      ]
+    };
+  },
   async redirects() {
     return [
+      // /en/... only exists internally; send visitors to the unprefixed URL.
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path+", destination: "/:path+/", permanent: true },
+      // The embedded studio and admin dashboard were retired; content is edited in the hosted Sanity Studio.
+      {
+        source: "/studio/:path*",
+        destination:
+          process.env.SANITY_STUDIO_URL ||
+          "https://www.sanity.io/@o16as6XUr/studio/u77ghhfbtjfpm8zpe99guvsx/veterinary-medical-center",
+        permanent: false
+      },
+      { source: "/(dashboard|login|not-authorized)/:path*", destination: "/", permanent: false },
+      // Retired blog posts (October 2026): permanent redirect to the closest new page.
+      ...Object.entries(retiredBlogRedirects).flatMap(([slug, destination]) =>
+        ["resources", "blog"].map((section) => ({
+          source: `/${section}/${slug}/`,
+          destination,
+          permanent: true
+        }))
+      ),
+      // Old URL patterns, redirected here instead of by pages so nothing renders per request.
+      { source: "/blog/", destination: "/resources/", permanent: false },
+      { source: "/blog/:slug/", destination: "/resources/:slug/", permanent: false },
+      { source: "/veterinary-services/:slug/", destination: "/services/:slug/", permanent: true },
       {
         source: "/new-patient-registration-form/",
         destination: "/new-patients/",

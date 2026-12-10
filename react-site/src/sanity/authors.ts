@@ -24,7 +24,9 @@ export type ResourceAuthorOption = {
   slug?: string;
 };
 
-const options = { next: { revalidate: 30 } };
+// Pages are pre-rendered; Sanity edits show up within 10 minutes, or right away
+// when the Sanity webhook calls /api/sanity/revalidate.
+const options = { next: { revalidate: 600 } };
 
 function compactCredentials(credentials?: string) {
   if (!credentials) return undefined;

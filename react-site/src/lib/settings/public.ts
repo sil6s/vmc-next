@@ -1,10 +1,7 @@
 import { site } from "@/data/site";
 import { isGoogleMapsEmbedUrl, isGoogleMapsUrl } from "@/lib/google-maps";
 import { defaultDashboardSettings, formatBusinessHour, formatPhoneForTel } from "./defaults";
-import { getDashboardSettings } from "./settings";
 import type { DashboardSettings, ManagedLocation } from "./types";
-
-let hasWarnedAboutSettingsFallback = false;
 
 export function managedAddress(location: ManagedLocation) {
   return `${location.streetAddress}, ${location.city}, ${location.state} ${location.zipCode}`;
@@ -31,18 +28,11 @@ export function publicLocation(location: ManagedLocation) {
   };
 }
 
+// Site settings used to come from Postgres (edited in the retired admin dashboard).
+// They now live in code (./defaults.ts) so public pages need no database and can
+// be pre-rendered. Edit defaults.ts to change hours, phone numbers, links, etc.
 export async function getPublicSettings() {
-  let settings: DashboardSettings;
-
-  try {
-    settings = await getDashboardSettings();
-  } catch (error) {
-    if (!hasWarnedAboutSettingsFallback) {
-      console.warn("Falling back to default public settings because dashboard settings could not be loaded.", error);
-      hasWarnedAboutSettingsFallback = true;
-    }
-    settings = defaultDashboardSettings;
-  }
+  const settings = defaultDashboardSettings;
 
   return {
     ...settings,

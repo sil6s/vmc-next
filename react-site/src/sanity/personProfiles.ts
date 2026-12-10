@@ -40,7 +40,9 @@ export type PublicPersonProfile = PersonProfile & {
   resolvedImageAlt?: string;
 };
 
-const options = { next: { revalidate: 30 } };
+// Pages are pre-rendered; Sanity edits show up within 10 minutes, or right away
+// when the Sanity webhook calls /api/sanity/revalidate.
+const options = { next: { revalidate: 600 } };
 
 const PERSON_PROFILE_FIELDS = `
   _id,

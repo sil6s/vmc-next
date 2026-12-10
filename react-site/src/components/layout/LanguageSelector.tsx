@@ -1,24 +1,22 @@
 "use client";
 
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Languages } from "lucide-react";
-import { isLocalizedStaticPath, localeNames, locales, stripLocale, type Locale } from "@/lib/i18n";
+import { isLocalizedStaticPath, localeNames, locales, pathWithoutLocale, type Locale } from "@/lib/i18n";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export function LanguageSelector({ locale, label, compact = false }: { locale: Locale; label: string; compact?: boolean }) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const basePath = stripLocale(pathname);
+  const basePath = pathWithoutLocale(pathname);
   const localizedBasePath = isLocalizedStaticPath(basePath) ? basePath : "/";
-  const query = searchParams.toString();
 
   function localeHref(nextLocale: Locale) {
-    const nextPath = nextLocale === "en" ? localizedBasePath : localizedBasePath === "/" ? `/${nextLocale}/` : `/${nextLocale}${localizedBasePath}`;
-    return query ? `${nextPath}?${query}` : nextPath;
+    return nextLocale === "en" ? localizedBasePath : localizedBasePath === "/" ? `/${nextLocale}/` : `/${nextLocale}${localizedBasePath}`;
   }
 
+  // The query string is read at click time (not via useSearchParams) so pages stay pre-renderable.
   function changeLocale(nextLocale: Locale) {
-    window.location.assign(localeHref(nextLocale));
+    window.location.assign(`${localeHref(nextLocale)}${window.location.search}`);
   }
 
   if (compact) {

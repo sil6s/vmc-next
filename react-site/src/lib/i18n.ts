@@ -28,7 +28,7 @@ export const localizedStaticPaths = [
 
 export const localizedInteractivePaths = ["/book-appointment/"] as const;
 export const exactStructureLocalizedPaths = ["/", "/about/", "/services/"] as const;
-const localizedClinicPaths = [
+export const localizedClinicPaths = [
   "/locations/vet-in-fort-thomas-ky/",
   "/locations/fort-thomas/",
   "/locations/vet-in-independence-ky/",
@@ -56,14 +56,21 @@ export function stripLocale(pathname: string) {
   return stripped || "/";
 }
 
+export const localizedPathPrefixes = ["/services/", "/team/", "/online-help/"] as const;
+
+/** Strips any locale prefix, including /en/, which only exists internally (see next.config.ts rewrites). */
+export function pathWithoutLocale(pathname: string) {
+  const segment = pathname.split("/").filter(Boolean)[0];
+  if (!isLocale(segment)) return pathname || "/";
+  return pathname.replace(new RegExp(`^/${segment}(?=/|$)`), "") || "/";
+}
+
 export function isLocalizedStaticPath(pathname: string) {
   const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
   return (
     localizedStaticPaths.includes(normalized as (typeof localizedStaticPaths)[number]) ||
     localizedClinicPaths.includes(normalized as (typeof localizedClinicPaths)[number]) ||
-    normalized.startsWith("/services/") ||
-    normalized.startsWith("/team/") ||
-    normalized.startsWith("/online-help/")
+    localizedPathPrefixes.some((prefix) => normalized.startsWith(prefix))
   );
 }
 

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import { usePathname } from "next/navigation";
 import type { SVGProps } from "react";
 import {
   locationKeyToOnlineHelpSlug,
@@ -10,6 +11,7 @@ import {
   type OnlineHelpRequestSlug
 } from "@/lib/online-help";
 import type { PublicLocation } from "@/lib/settings/public";
+import { pathWithoutLocale } from "@/lib/i18n";
 
 type LocationKey = "fortThomas" | "independence";
 type IconComponent = (props: SVGProps<SVGSVGElement> & { size?: number }) => React.ReactElement;
@@ -172,13 +174,13 @@ function isLocationKey(value: string | null): value is LocationKey {
 }
 
 export function ChatSupportWidget({
-  locations,
-  hideLauncher = false
+  locations
 }: {
   locations?: PublicLocation[];
   appointmentHref?: string;
-  hideLauncher?: boolean;
 }) {
+  // The booking page has its own help options, so the launcher stays hidden there.
+  const hideLauncher = pathWithoutLocale(usePathname() || "/") === "/book-appointment/";
   const [expanded, setExpanded] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [, setSelectedLocation] = useState<LocationKey | null>(() => {

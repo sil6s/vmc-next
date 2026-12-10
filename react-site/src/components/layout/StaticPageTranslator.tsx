@@ -1,5 +1,5 @@
 import { getStaticPageTranslationDictionary } from "@/data/static-page-translations";
-import type { Locale } from "@/lib/i18n";
+import { localizedClinicPaths, localizedPathPrefixes, localizedStaticPaths, type Locale } from "@/lib/i18n";
 
 function safeJson(value: unknown) {
   return JSON.stringify(value).replace(/[<>&\u2028\u2029]/g, (character) => {
@@ -19,7 +19,13 @@ export function StaticPageTranslator({ locale }: { locale: Locale }) {
   if (locale === "en") return null;
 
   const dictionary = safeJson(getStaticPageTranslationDictionary(locale));
+  const translatedPaths = safeJson([...localizedStaticPaths, ...localizedClinicPaths]);
+  const translatedPrefixes = safeJson(localizedPathPrefixes);
+  // The layout is pre-rendered per language without knowing the page path, so the
+  // script itself checks whether this page has a saved translation.
   const script = `(() => {
+    const path = location.pathname.replace(/^\\/${locale}(?=\\/|$)/, "").replace(/\\/?$/, "/") || "/";
+    if (!${translatedPaths}.includes(path) && !${translatedPrefixes}.some((prefix) => path.startsWith(prefix))) return;
     const dictionary = ${dictionary};
     const translate = () => {
       const root = document.querySelector("#main");
