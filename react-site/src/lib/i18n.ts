@@ -139,7 +139,10 @@ export function localizedHref(href: string, locale: Locale) {
 }
 
 export function localizedLanguageAlternates(pathname: string) {
-  return Object.fromEntries(locales.map((locale) => [locale === "zh" ? "zh-Hans" : locale, localizedHref(pathname, locale)]));
+  return {
+    ...Object.fromEntries(locales.map((locale) => [locale === "zh" ? "zh-Hans" : locale, localizedHref(pathname, locale)])),
+    "x-default": localizedHref(pathname, "en")
+  };
 }
 
 export const messages = {
