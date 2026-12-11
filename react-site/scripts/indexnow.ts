@@ -35,8 +35,6 @@ const locationSlugs = [
 
 // ── City SEO page slugs (from cityPages.ts) ──────────────────────────────────
 const citySlugs = [
-  "vet-fort-thomas-ky",
-  "vet-independence-ky",
   "vet-near-newport-ky",
   "vet-near-bellevue-ky",
   "vet-near-dayton-ky",
@@ -46,7 +44,6 @@ const citySlugs = [
   "vet-near-cold-spring-ky",
   "vet-near-alexandria-ky",
   "vet-near-covington-ky",
-  "vet-near-newport-east-ky",
   "vet-near-edgewood-ky",
   "vet-near-erlanger-ky",
   "vet-near-elsmere-ky",

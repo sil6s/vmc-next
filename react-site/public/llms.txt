@@ -39,8 +39,8 @@ Veterinary Medical Centers is a locally owned and independently operated veterin
 
 ## Local Service Area Pages
 
-- Fort Thomas: https://nky.vet/locations/vet-fort-thomas-ky/
-- Independence: https://nky.vet/locations/vet-independence-ky/
+- Fort Thomas: https://nky.vet/locations/vet-in-fort-thomas-ky/
+- Independence: https://nky.vet/locations/vet-in-independence-ky/
 - Newport, KY: https://nky.vet/locations/vet-near-newport-ky/
 - Bellevue, KY: https://nky.vet/locations/vet-near-bellevue-ky/
 - Dayton, KY: https://nky.vet/locations/vet-near-dayton-ky/
@@ -58,7 +58,6 @@ Veterinary Medical Centers is a locally owned and independently operated veterin
 - Southgate, KY: https://nky.vet/locations/vet-near-southgate-ky/
 - Wilder, KY: https://nky.vet/locations/vet-near-wilder-ky/
 - Latonia, KY: https://nky.vet/locations/vet-near-latonia-ky/
-- Newport East, KY: https://nky.vet/locations/vet-near-newport-east-ky/
 
 ## Patient Tools
 

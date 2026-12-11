@@ -58,8 +58,9 @@ export const site = {
   sameAs: [
     "https://www.facebook.com/vetmedicalcenters/",
     "https://www.instagram.com/veterinarymedicalcenters/",
-    "https://share.google/GeJuAWRtZTyn3SR1E",
-    "https://share.google/Rl2PewRXhXu44c9Ny"
+    // Google Business Profiles (Maps place IDs from the clinic map embeds below).
+    "https://maps.google.com/?cid=1269884035647637354",
+    "https://maps.google.com/?cid=17330644685501906304"
   ],
   locations: [
     {
@@ -72,6 +73,8 @@ export const site = {
       zip: "41075",
       phone: "(859) 442-4420",
       tel: "+18594424420",
+      geo: { latitude: 39.09125, longitude: -84.45163 },
+      googleBusinessUrl: "https://maps.google.com/?cid=1269884035647637354",
       hours: ["Monday-Friday: 8:00 AM-6:00 PM", "Saturday: rotating, call ahead", "Sunday: closed"],
       mapUrl: "https://www.google.com/maps/search/?api=1&query=2000%20Memorial%20Parkway%20Fort%20Thomas%20KY%2041075",
       mapEmbedUrl:
@@ -87,6 +90,8 @@ export const site = {
       zip: "41051",
       phone: "(859) 356-2242",
       tel: "+18593562242",
+      geo: { latitude: 38.99213, longitude: -84.53608 },
+      googleBusinessUrl: "https://maps.google.com/?cid=17330644685501906304",
       hours: ["Monday-Friday: 8:00 AM-6:00 PM", "Saturday: closed", "Sunday: closed"],
       mapUrl: "https://www.google.com/maps/search/?api=1&query=4147%20Madison%20Pike%20Independence%20KY%2041051",
       mapEmbedUrl:

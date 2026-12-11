@@ -5,6 +5,17 @@ import { absoluteUrl, canonicalUrl, site } from "@/data/site";
 import { cleanSeoTitle } from "@/lib/metadata";
 import type { PublicSettings } from "@/lib/settings/public";
 
+/** Map pin and Google Business Profile link for a clinic, so search engines tie it to its Maps listing. */
+export function clinicMapDetails(locationId: string) {
+  const clinic = site.locations.find((location) => location.id === locationId);
+  if (!clinic) return {};
+  return {
+    geo: { "@type": "GeoCoordinates", latitude: clinic.geo.latitude, longitude: clinic.geo.longitude },
+    hasMap: clinic.googleBusinessUrl,
+    sameAs: [clinic.googleBusinessUrl]
+  };
+}
+
 export function organizationSchema(settings?: PublicSettings) {
   const locations = settings?.publicLocations || site.locations;
   const siteUrl = settings?.siteUrl || site.siteUrl;
@@ -58,6 +69,7 @@ export function organizationSchema(settings?: PublicSettings) {
       postalCode: location.zip,
       addressCountry: "US"
       },
+      ...clinicMapDetails(location.id),
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
@@ -189,8 +201,8 @@ export function veterinaryServiceSchema(service: ServiceDetail, path: string, de
 export function locationVeterinaryCareSchema(location: LocationPage, path: string) {
   const officialName =
     location.shortName === "Fort Thomas"
-      ? "Veterinary Medical Centers of Fort Thomas"
-      : "Veterinary Medical Centers of Independence";
+      ? "Veterinary Medical Center of Fort Thomas"
+      : "Veterinary Medical Center of Independence";
 
   return {
     "@context": "https://schema.org",
@@ -220,7 +232,7 @@ export function locationVeterinaryCareSchema(location: LocationPage, path: strin
       }
     ],
     areaServed: location.communities,
-    hasMap: site.locations.find((siteLocation) => siteLocation.name === location.shortName)?.mapUrl
+    ...clinicMapDetails(location.shortName === "Fort Thomas" ? "fort-thomas" : "independence")
   };
 }
 
@@ -236,8 +248,8 @@ export function cityPageVeterinaryCareSchema(opts: {
   const { locationName, address, tel, path, city, state } = opts;
   const isIndependence = locationName === "Independence";
   const officialName = isIndependence
-    ? "Veterinary Medical Centers of Independence"
-    : "Veterinary Medical Centers of Fort Thomas";
+    ? "Veterinary Medical Center of Independence"
+    : "Veterinary Medical Center of Fort Thomas";
   const zip = isIndependence ? "41051" : "41075";
   const streetAddress = address.split(",")[0];
 
@@ -260,6 +272,7 @@ export function cityPageVeterinaryCareSchema(opts: {
       addressCountry: "US"
     },
     areaServed: { "@type": "City", name: city, containedInPlace: { "@type": "State", name: state } },
+    ...clinicMapDetails(isIndependence ? "independence" : "fort-thomas"),
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",

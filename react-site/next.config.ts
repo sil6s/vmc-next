@@ -107,6 +107,20 @@ const nextConfig: NextConfig = {
         destination: "/services/:slug/",
         permanent: true
       },
+      // Duplicate city pages merged into the main clinic pages (December 2026) so they
+      // don't compete with each other in search; Newport East merged into Newport.
+      ...[
+        ["vet-fort-thomas-ky", "vet-in-fort-thomas-ky"],
+        ["vet-independence-ky", "vet-in-independence-ky"],
+        ["vet-near-newport-east-ky", "vet-near-newport-ky"]
+      ].flatMap(([from, to]) => [
+        { source: `/locations/${from}/`, destination: `/locations/${to}/`, permanent: true },
+        {
+          source: `/:locale(${prefixedLocales})/locations/${from}/`,
+          destination: `/:locale/locations/${to}/`,
+          permanent: true
+        }
+      ]),
       {
         source: "/locations/fort-thomas/",
         destination: "/locations/vet-in-fort-thomas-ky/",
