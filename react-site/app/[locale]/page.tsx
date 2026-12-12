@@ -28,7 +28,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = isLocale(localeHeader) ? localeHeader : "en";
   const seo = locale === "en" ? pages.home.seo : localizedSeo[locale]["/"];
   const path = locale === "en" ? "/" : `/${locale}/`;
-  return pageMetadata({ ...seo, path, languages: localizedLanguageAlternates("/") });
+  return {
+    ...pageMetadata({ ...seo, path, languages: localizedLanguageAlternates("/") }),
+    // Google Business Profile website verification (added December 2026).
+    other: { "business-profile-verification": "bqy45dOfLWEKPScz0KJL1PXW-MsAvxWGEsOkvjkIMVg" }
+  };
 }
 
 const toolLinks = [
