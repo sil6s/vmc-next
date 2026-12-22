@@ -1,14 +1,21 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { type NextRequest, NextResponse } from "next/server";
 
+function secretsMatch(a: string, b: string) {
+  const digest = (value: string) => createHash("sha256").update(value).digest();
+  return timingSafeEqual(digest(a), digest(b));
+}
+
 export async function POST(request: NextRequest) {
-  // If a secret is configured, validate it
+  // Without a configured secret anyone could trigger page rebuilds, so refuse instead.
   const secret = process.env.SANITY_WEBHOOK_SECRET;
-  if (secret) {
-    const incoming = request.headers.get("sanity-webhook-signature") ?? request.headers.get("x-webhook-secret");
-    if (incoming !== secret) {
-      return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
-    }
+  if (!secret) {
+    return NextResponse.json({ error: "Webhook is not configured." }, { status: 503 });
+  }
+  const incoming = request.headers.get("sanity-webhook-signature") ?? request.headers.get("x-webhook-secret") ?? "";
+  if (!secretsMatch(incoming, secret)) {
+    return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
   }
 
   try {

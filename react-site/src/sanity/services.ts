@@ -22,7 +22,7 @@ import {
   SERVICES_BY_CATEGORY_QUERY,
   SERVICES_QUERY
 } from "./queries";
-import { sanityEnabled } from "./env";
+import { sanityEnabled, sanityFetchOptions } from "./env";
 
 type SanityCta = {
   label?: string;
@@ -92,9 +92,7 @@ type SanityServiceDetail = SanityServiceCard & {
   schemaType?: string;
 };
 
-// Pages are pre-rendered; Sanity edits show up within 10 minutes, or right away
-// when the Sanity webhook calls /api/sanity/revalidate.
-const options = { next: { revalidate: 600 } };
+const options = sanityFetchOptions;
 
 function normalizeCta(cta?: SanityCta) {
   return cta?.label && cta.href ? { label: cta.label, href: cta.href } : undefined;

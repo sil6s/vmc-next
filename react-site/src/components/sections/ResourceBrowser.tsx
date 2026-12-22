@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useDeferredValue, useState } from "react";
 import { ArrowUpDown, Search, X } from "lucide-react";
 

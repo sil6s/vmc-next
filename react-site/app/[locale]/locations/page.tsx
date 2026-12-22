@@ -1,5 +1,5 @@
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Building2, CalendarCheck, Check, HeartHandshake, MapPin, PawPrint, Stethoscope } from "lucide-react";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
 import { FAQSection } from "@/components/sections/FAQSection";

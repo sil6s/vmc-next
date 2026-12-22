@@ -1,5 +1,5 @@
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { BookOpenText, CalendarCheck, Heart, Pill, Stethoscope } from "lucide-react";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { FinalInvitation } from "@/components/sections/FinalInvitation";

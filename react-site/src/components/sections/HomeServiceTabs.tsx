@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useState } from "react";
 import { Baby, HeartPulse, Microscope, Scissors, ShieldCheck, SmilePlus } from "lucide-react";
 

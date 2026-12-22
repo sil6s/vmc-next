@@ -1,6 +1,6 @@
 import type { StaffSettings } from "@/lib/settings/types";
 import { client } from "./client";
-import { sanityEnabled } from "./env";
+import { sanityEnabled, sanityFetchOptions } from "./env";
 
 export type PersonProfileType = "doctor" | "team";
 
@@ -40,9 +40,7 @@ export type PublicPersonProfile = PersonProfile & {
   resolvedImageAlt?: string;
 };
 
-// Pages are pre-rendered; Sanity edits show up within 10 minutes, or right away
-// when the Sanity webhook calls /api/sanity/revalidate.
-const options = { next: { revalidate: 600 } };
+const options = sanityFetchOptions;
 
 const PERSON_PROFILE_FIELDS = `
   _id,

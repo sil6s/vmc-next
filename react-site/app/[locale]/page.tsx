@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Baby, CalendarCheck, FileText, Heart, HeartHandshake, MapPin, MessageCircle, PawPrint, ShieldCheck, Sparkles } from "lucide-react";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { FinalInvitation } from "@/components/sections/FinalInvitation";

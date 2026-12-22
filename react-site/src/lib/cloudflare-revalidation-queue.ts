@@ -24,8 +24,11 @@ const revalidationQueue = {
     pending.add(MessageDeduplicationId);
     let response: Response | undefined;
     try {
+      // English pages live at /en/... internally, but that URL redirects to the public one.
+      // Request the public URL directly so each refresh costs one call instead of two.
+      const publicUrl = url.replace(/^\/en(?=\/|$)/, "") || "/";
       const protocol = host.includes("localhost") ? "http" : "https";
-      response = await service.fetch(`${protocol}://${host}${url}`, {
+      response = await service.fetch(`${protocol}://${host}${publicUrl}`, {
         method: "HEAD",
         headers: {
           "x-prerender-revalidate": process.env.NEXT_PREVIEW_MODE_ID ?? "",

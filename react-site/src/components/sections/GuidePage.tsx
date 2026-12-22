@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { ReactNode } from "react";
 import { AlertTriangle, BookOpenText, Clock, ExternalLink, Info, MapPin, Phone, Star, Trophy } from "lucide-react";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";

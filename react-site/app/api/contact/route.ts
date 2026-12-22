@@ -12,8 +12,8 @@ type ContactPayload = {
   recaptchaToken?: unknown;
 };
 
-function text(value: unknown) {
-  return typeof value === "string" ? value.trim() : "";
+function text(value: unknown, maxLength = 200) {
+  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
 export async function POST(request: Request) {
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
   const email = text(payload.email);
   const phone = text(payload.phone);
   const location = text(payload.location);
-  const message = text(payload.message);
+  const message = text(payload.message, 5000);
 
   if (!name || !email.includes("@") || !phone || !location || message.length < 10) {
     return NextResponse.json({ error: "Please complete every required field with valid contact information." }, { status: 422 });

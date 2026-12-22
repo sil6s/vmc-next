@@ -6,23 +6,17 @@ const prefixedLocales = locales.filter((locale) => locale !== "en").join("|");
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  poweredByHeader: false,
   images: {
     formats: ["image/webp"],
     // Site images and Sanity image URLs don't change in place, so keep each optimized
     // size for 31 days instead of re-encoding it every few hours.
     minimumCacheTTL: 2678400,
-    // Include common phone widths so mobile images do not default to a much larger source.
-    deviceSizes: [360, 390, 420, 640, 750, 828, 1080, 1200, 1920],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.sanity.io"
-      },
-      {
-        protocol: "https",
-        hostname: "lh3.googleusercontent.com"
-      }
-    ]
+    // Fewer sizes means fewer resizes (Cloudflare Images Free includes 5,000 a month) and
+    // more cache hits. 420 covers small phones; larger sizes cover high-density screens.
+    deviceSizes: [420, 640, 828, 1080, 1200, 1920]
+    // No remotePatterns on purpose: Sanity images are resized by Sanity's CDN (SiteImage),
+    // so nobody can use /_next/image to resize outside images on this account's quota.
   },
   async headers() {
     return [
@@ -31,6 +25,12 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Content-Security-Policy",
+            value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
+          },
           { key: "X-DNS-Prefetch-Control", value: "on" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { locations } from "@/data/locations";

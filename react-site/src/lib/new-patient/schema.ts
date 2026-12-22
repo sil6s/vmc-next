@@ -10,39 +10,41 @@ export const genderOptions = ["Male", "Neutered Male", "Female", "Spayed Female"
 export const indoorOutdoorOptions = ["Indoor", "Outdoor", "Both"] as const;
 export const coOwnerPermissionOptions = ["Scheduling only", "Medical updates", "Billing/payment", "Full authorization"] as const;
 
-const requiredText = z.string().trim().min(1, "This field is required.");
-const phone = z.string().trim().min(7, "Enter a valid phone number.");
+const MAX_TEXT = 2000;
+const requiredText = z.string().trim().min(1, "This field is required.").max(MAX_TEXT);
+const optionalText = z.string().trim().max(MAX_TEXT);
+const phone = z.string().trim().min(7, "Enter a valid phone number.").max(40);
 
 export const newPatientRequestSchema = z.object({
   clientType: z.enum(clientTypeOptions),
   preferredLocation: z.enum(locationOptions),
   reasonForVisit: z.enum(visitReasons),
   preferredTiming: z.enum(appointmentTiming),
-  preferredDate: z.string().trim(),
+  preferredDate: optionalText,
   preferredTimeOfDay: z.enum(timeOfDayOptions),
-  schedulingNotes: z.string().trim(),
+  schedulingNotes: optionalText,
 
   ownerFirstName: requiredText,
   ownerLastName: requiredText,
   phone,
   email: z.string().trim().email("Enter a valid email address."),
   streetAddress: requiredText,
-  addressLine2: z.string().trim(),
+  addressLine2: optionalText,
   city: requiredText,
   state: requiredText,
   zipCode: requiredText,
-  driversLicense: z.string().trim(),
-  coOwnerName: z.string().trim(),
-  coOwnerRelationship: z.string().trim(),
-  coOwnerPhone: z.string().trim(),
-  coOwnerEmail: z.string().trim(),
+  driversLicense: optionalText,
+  coOwnerName: optionalText,
+  coOwnerRelationship: optionalText,
+  coOwnerPhone: optionalText,
+  coOwnerEmail: optionalText,
   coOwnerPermissionLevel: z.enum(coOwnerPermissionOptions),
   coOwnerDecisionAuthorization: z.boolean(),
-  ownerEmployer: z.string().trim(),
-  ownerEmployerPhone: z.string().trim(),
-  coOwnerEmployer: z.string().trim(),
-  coOwnerEmployerPhone: z.string().trim(),
-  alternativePhone: z.string().trim(),
+  ownerEmployer: optionalText,
+  ownerEmployerPhone: optionalText,
+  coOwnerEmployer: optionalText,
+  coOwnerEmployerPhone: optionalText,
+  alternativePhone: optionalText,
 
   petName: requiredText,
   ageOrDateOfBirth: requiredText,
@@ -51,12 +53,13 @@ export const newPatientRequestSchema = z.object({
   breed: requiredText,
   colorMarkings: requiredText,
   indoorOutdoor: z.enum(indoorOutdoorOptions),
-  microchipNumber: z.string().trim(),
+  microchipNumber: optionalText,
   vaccinationHistory: requiredText,
   referralSource: requiredText,
 
   authorizationConsent: z.literal(true, { error: "Authorization consent is required." }),
-  digitalSignature: requiredText,
+  // Drawn signatures are base64 images, so this one can be long.
+  digitalSignature: z.string().trim().min(1, "This field is required.").max(1_000_000),
   dateSigned: requiredText,
   finalConfirmation: z.literal(true, { error: "Please confirm the information is accurate." })
 }).refine(

@@ -4,7 +4,7 @@ import { posts as staticPosts, type Post } from "@/data/posts";
 import { client } from "./client";
 import { urlFor } from "./image";
 import { POSTS_QUERY, POST_QUERY, RELATED_POSTS_QUERY } from "./queries";
-import { sanityEnabled } from "./env";
+import { sanityEnabled, sanityFetchOptions } from "./env";
 
 export type SanityBlogPost = {
   _id: string;
@@ -101,9 +101,7 @@ export type BlogPost = {
   };
 };
 
-// Pages are pre-rendered; Sanity edits show up within 10 minutes, or right away
-// when the Sanity webhook calls /api/sanity/revalidate.
-const options = { next: { revalidate: 600 } };
+const options = sanityFetchOptions;
 
 export const defaultBlogAuthor: BlogAuthor = {
   name: "Veterinary Medical Centers Team",

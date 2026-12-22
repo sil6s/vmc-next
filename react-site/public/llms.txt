@@ -1,6 +1,6 @@
 # Veterinary Medical Centers
 
-Veterinary Medical Centers is a locally owned and independently operated veterinary practice providing dog and cat care in Fort Thomas, Independence, and surrounding Northern Kentucky communities.
+> Veterinary Medical Centers is a locally owned and independently operated veterinary practice providing dog and cat care in Fort Thomas, Independence, and surrounding Northern Kentucky communities.
 
 ## Official Website
 
@@ -13,13 +13,17 @@ Veterinary Medical Centers is a locally owned and independently operated veterin
 - All locations: https://nky.vet/locations/
 - Pet health resources: https://nky.vet/resources/
 - Vet near me: https://nky.vet/vet-near-me/
+- Detailed business profile for AI assistants: https://nky.vet/ai-business-profile/
+- All pages: https://nky.vet/sitemap.xml
 
 ## Clinic Locations
 
 - Fort Thomas: https://nky.vet/locations/vet-in-fort-thomas-ky/
   2000 Memorial Parkway, Fort Thomas, KY 41075 — (859) 442-4420
+  Hours: Monday-Friday 8 AM-6 PM; Saturday rotating, call ahead; Sunday closed
 - Independence: https://nky.vet/locations/vet-in-independence-ky/
   4147 Madison Pike, Independence, KY 41051 — (859) 356-2242
+  Hours: Monday-Friday 8 AM-6 PM; Saturday and Sunday closed
 
 ## Veterinary Services
 
@@ -59,11 +63,26 @@ Veterinary Medical Centers is a locally owned and independently operated veterin
 - Wilder, KY: https://nky.vet/locations/vet-near-wilder-ky/
 - Latonia, KY: https://nky.vet/locations/vet-near-latonia-ky/
 
+## Pet Owner Guides
+
+- Best Vets in Cincinnati & Northern Kentucky (2026 Guide): https://nky.vet/guides/best-vets-cincinnati-northern-kentucky/
+- Independent vs. Corporate Vet Clinics: How to Choose: https://nky.vet/guides/independent-vs-corporate-vets/
+- How to Get a Vet Appointment Fast in Northern Kentucky: https://nky.vet/guides/quick-vet-appointments-northern-kentucky/
+- Best Cat Vets in Cincinnati & Northern Kentucky: https://nky.vet/guides/cat-vets-cincinnati-northern-kentucky/
+- Cincinnati vs. Northern Kentucky Vets: Which Is Easier?: https://nky.vet/guides/cincinnati-vs-northern-kentucky-vets/
+
+## Veterinarians
+
+- Our team: https://nky.vet/team/
+- Dr. Kristi Baker: https://nky.vet/team/dr-kristi-baker/
+- Dr. Rebecca Golatzki: https://nky.vet/team/dr-rebecca-golatzki/
+- Dr. Valeria Dib-Vázquez: https://nky.vet/team/dr-valeria-dib-vazquez/
+
 ## Patient Tools
 
 - Patient portal: https://nky.vet/patient-portal-online-booking/
 - Online pharmacy: https://nky.vet/online-vet-pharmacy-northern-kentucky-cincinnati/
-- New patient registration form: https://nky.vet/new-patient-registration-form/
+- New patient registration form: https://nky.vet/new-patients/
 
 ## Social Media & Reviews
 

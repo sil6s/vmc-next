@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Heart, Phone } from "lucide-react";
 import { ContactHelpCenter } from "@/components/sections/ContactHelpCenter";
 import { FAQSection } from "@/components/sections/FAQSection";

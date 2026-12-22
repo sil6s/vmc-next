@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/data/site";

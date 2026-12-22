@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { BookOpenText, Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
 import { FinalInvitation } from "@/components/sections/FinalInvitation";

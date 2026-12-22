@@ -1,5 +1,5 @@
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import {
   Calendar, Cat, Clock, HandHeart, Heart, Home, Map, Navigation, ParkingCircle,
   PawPrint, ShieldCheck, Smile, Sparkles, Stethoscope, Trees, UsersRound

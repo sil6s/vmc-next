@@ -1,5 +1,5 @@
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { locations } from "@/data/locations";
 import { site } from "@/data/site";
 import { Section } from "@/components/ui/Section";

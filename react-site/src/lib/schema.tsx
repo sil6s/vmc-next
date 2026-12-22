@@ -16,6 +16,12 @@ export function clinicMapDetails(locationId: string) {
   };
 }
 
+/** One stable ID per clinic, so every page describes the same two clinics rather than new ones. */
+export function clinicSchemaId(locationId: string) {
+  const slug = locationId === "independence" ? "vet-in-independence-ky" : "vet-in-fort-thomas-ky";
+  return `${absoluteUrl(`/locations/${slug}/`)}#location`;
+}
+
 export function organizationSchema(settings?: PublicSettings) {
   const locations = settings?.publicLocations || site.locations;
   const siteUrl = settings?.siteUrl || site.siteUrl;
@@ -31,6 +37,7 @@ export function organizationSchema(settings?: PublicSettings) {
     name: site.name,
     url: siteUrl,
     email: site.email,
+    logo: absoluteUrl("/apple-touch-icon.png"),
     image: absoluteUrl(site.socialImage),
     areaServed: [
       "Northern Kentucky",
@@ -56,7 +63,7 @@ export function organizationSchema(settings?: PublicSettings) {
       : {}),
     department: locations.map((location) => ({
       "@type": "VeterinaryCare",
-      "@id": `${siteUrl}/#${location.id}`,
+      "@id": clinicSchemaId(location.id),
       name: `Veterinary Medical Center of ${location.name}`,
       telephone: location.tel,
       priceRange: "$$",
@@ -152,12 +159,7 @@ export function serviceListSchema(items: { name: string; description: string; pa
         serviceType: "Veterinary care",
         areaServed: ["Northern Kentucky", "Fort Thomas KY", "Independence KY", "Greater Cincinnati"],
         url: absoluteUrl(item.path || "/services/"),
-    provider: {
-      "@type": "VeterinaryCare",
-      "@id": `${site.siteUrl}/#organization`,
-      name: site.name,
-      url: site.siteUrl
-        }
+        provider: { "@id": `${site.siteUrl}/#organization` }
       }
     }))
   };
@@ -256,9 +258,10 @@ export function cityPageVeterinaryCareSchema(opts: {
   return {
     "@context": "https://schema.org",
     "@type": "VeterinaryCare",
-    "@id": `${absoluteUrl(path)}#location`,
+    "@id": clinicSchemaId(isIndependence ? "independence" : "fort-thomas"),
     name: officialName,
-    url: absoluteUrl(path),
+    url: absoluteUrl(`/locations/${isIndependence ? "vet-in-independence-ky" : "vet-in-fort-thomas-ky"}/`),
+    mainEntityOfPage: absoluteUrl(path),
     telephone: tel,
     parentOrganization: {
       "@id": `${site.siteUrl}/#organization`

@@ -1,5 +1,5 @@
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { ReactNode } from "react";
 import { ArrowUpRight, Cat, Crown } from "lucide-react";
 import { Section } from "@/components/ui/Section";

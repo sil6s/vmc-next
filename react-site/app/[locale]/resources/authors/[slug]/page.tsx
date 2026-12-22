@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 import { prebuiltSlugsForLocale } from "@/lib/i18n";
 import { ArrowRight, BookOpenText, CalendarDays, Stethoscope } from "lucide-react";

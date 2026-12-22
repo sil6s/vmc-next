@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { AnnouncementSettings } from "@/lib/settings/types";
 
 export function AnnouncementBanner({ announcement }: { announcement: AnnouncementSettings }) {

@@ -11,6 +11,11 @@ function htmlEscape(value: string) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+/** Only a plain base64 image may go into the email HTML; anything else could inject markup. */
+function isSignatureImage(value: string) {
+  return /^data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
+}
+
 function brandedEmail(title: string, body: string) {
   return `
     <div style="margin:0;background:#f7f2ea;padding:28px;font-family:Arial,sans-serif;color:#211b1a">
@@ -163,7 +168,7 @@ export async function POST(request: Request) {
      <p><strong>Uploaded records:</strong> ${uploadedFileNames.length ? htmlEscape(uploadedFileNames.join(", ")) : "None"}</p>
      <p><strong>Private storage:</strong> ${storedObjects.length ? `${storedObjects.length} file(s) stored in R2.` : "Not configured or no files stored."}</p>
      <p>The signed PDF summary is attached.</p>
-     ${submission.digitalSignature?.startsWith("data:image") ? `<div><strong>Client signature:</strong><br /><img src="${submission.digitalSignature}" style="max-width:360px;border:1px solid #eadfd2;border-radius:6px;margin-top:8px" alt="Client signature" /></div>` : ""}`
+     ${isSignatureImage(submission.digitalSignature) ? `<div><strong>Client signature:</strong><br /><img src="${submission.digitalSignature}" style="max-width:360px;border:1px solid #eadfd2;border-radius:6px;margin-top:8px" alt="Client signature" /></div>` : ""}`
   );
 
   const clientSubject = "We received your Veterinary Medical Centers new patient request";
@@ -177,7 +182,7 @@ export async function POST(request: Request) {
      <p>A copy of your completed registration is attached for your records. If you find previous health records, vaccine records, or other documents later, no worries. You can reply directly to this email and attach them whenever you have them.</p>
      <p><strong>Requested location:</strong> ${htmlEscape(submission.preferredLocation)}<br /><strong>Pet:</strong> ${htmlEscape(submission.petName)}</p>
      <p><strong>Fort Thomas:</strong> (859) 442-4420<br /><strong>Independence:</strong> (859) 356-2242</p>
-     ${submission.digitalSignature?.startsWith("data:image") ? `<div><strong>Your signature on file:</strong><br /><img src="${submission.digitalSignature}" style="max-width:360px;border:1px solid #eadfd2;border-radius:6px;margin-top:8px" alt="Client signature" /></div>` : ""}`
+     ${isSignatureImage(submission.digitalSignature) ? `<div><strong>Your signature on file:</strong><br /><img src="${submission.digitalSignature}" style="max-width:360px;border:1px solid #eadfd2;border-radius:6px;margin-top:8px" alt="Client signature" /></div>` : ""}`
   );
 
   try {

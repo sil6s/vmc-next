@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowRight, UserRoundCheck } from "lucide-react";
 import { ShadButton } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";

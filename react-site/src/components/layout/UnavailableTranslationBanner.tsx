@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Languages } from "lucide-react";
 import { getMessages, type Locale } from "@/lib/i18n";
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, BadgeCheck, GraduationCap, MapPin, Stethoscope } from "lucide-react";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Baby, Ear, HeartPulse, Scissors, ShieldCheck, SmilePlus } from "lucide-react";
 
 const services = [

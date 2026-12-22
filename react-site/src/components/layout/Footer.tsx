@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Logo } from "@/components/layout/Logo";
 import Image from "@/components/ui/SiteImage";
 import { navigation, utilityNavigation } from "@/data/navigation";

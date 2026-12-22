@@ -1,6 +1,6 @@
 import { defaultBlogAuthor, type BlogAuthor, type ResourceType } from "./posts";
 import { client } from "./client";
-import { sanityEnabled } from "./env";
+import { sanityEnabled, sanityFetchOptions } from "./env";
 import { AUTHOR_OPTIONS_QUERY, AUTHOR_QUERY, AUTHOR_SLUGS_QUERY } from "./queries";
 
 type SanityAuthorPost = {
@@ -24,9 +24,7 @@ export type ResourceAuthorOption = {
   slug?: string;
 };
 
-// Pages are pre-rendered; Sanity edits show up within 10 minutes, or right away
-// when the Sanity webhook calls /api/sanity/revalidate.
-const options = { next: { revalidate: 600 } };
+const options = sanityFetchOptions;
 
 function compactCredentials(credentials?: string) {
   if (!credentials) return undefined;

@@ -1,5 +1,5 @@
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 
 export function Logo({ className = "", href = "/" }: { className?: string; href?: string }) {
   return (

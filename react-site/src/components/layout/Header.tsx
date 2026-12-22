@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowRight, CalendarDays, Menu, MessageCircle, Phone, Search, ShoppingBag, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
 import { useState } from "react";

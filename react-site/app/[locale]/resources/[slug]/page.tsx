@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { formatReviewDate, lastReviewedDate } from "@/lib/review-date";
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 import { prebuiltSlugsForLocale } from "@/lib/i18n";
 import type { ReactNode } from "react";
@@ -46,6 +46,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { articleSchema, breadcrumbSchema, faqSchema, JsonLd, locationVeterinaryCareSchema } from "@/lib/schema";
 import { locations } from "@/data/locations";
 import { authorDisplayName, authorProfilePath, authorTitleLine } from "@/sanity/authors";
+import { sanityFetchOptions } from "@/sanity/env";
 import { urlFor } from "@/sanity/image";
 import { getBlogPost, getBlogSlugs, getRelatedBlogPosts, type BlogAuthor, type BlogPost } from "@/sanity/posts";
 
@@ -230,7 +231,7 @@ async function resolveMarkdownBody(post: BlogPost) {
   if (post.contentMode !== "advanced" || !post.bodyMarkdownFileUrl) return undefined;
 
   try {
-    const response = await fetch(post.bodyMarkdownFileUrl, { next: { revalidate: 600 } });
+    const response = await fetch(post.bodyMarkdownFileUrl, sanityFetchOptions);
     if (!response.ok) return undefined;
     return await response.text();
   } catch {

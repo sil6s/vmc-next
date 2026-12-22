@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useState } from "react";
 import { AlertTriangle, ArrowRight, CalendarCheck, FileText, MessageCircle, Phone, Pill } from "lucide-react";
 import { onlineHelpPath, type OnlineHelpLocationSlug, type OnlineHelpRequestSlug } from "@/lib/online-help";

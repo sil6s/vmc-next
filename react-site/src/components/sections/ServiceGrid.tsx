@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { AlertTriangle, Brain, HeartPulse, Scissors, SmilePlus, Stethoscope } from "lucide-react";
 import { services } from "@/data/services";
 import { Card } from "@/components/ui/Card";

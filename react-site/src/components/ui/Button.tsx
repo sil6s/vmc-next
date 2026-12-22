@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import * as React from "react";
 import type { ReactNode } from "react";
 import { Slot } from "@radix-ui/react-slot";

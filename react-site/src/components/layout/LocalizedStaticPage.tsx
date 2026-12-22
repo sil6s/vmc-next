@@ -1,5 +1,5 @@
 import Image from "@/components/ui/SiteImage";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { ArrowRight, CalendarCheck, FileText, MapPin, PawPrint, Phone, Stethoscope } from "lucide-react";
 import { localizedStaticPages } from "@/data/localized-static-pages";
 import { getLocation, type LocationPage } from "@/data/locations";

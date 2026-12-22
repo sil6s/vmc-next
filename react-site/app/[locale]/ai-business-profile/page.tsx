@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { pageMetadata } from "@/lib/metadata";
 import { formatReviewDate, lastReviewedDate } from "@/lib/review-date";
 
