@@ -81,7 +81,6 @@ Dashboard sections:
 - `/dashboard/links/` portal, pharmacy, forms, social, and Google links
 - `/dashboard/announcement/` announcement banner
 - `/dashboard/analytics/` Umami analytics overview and local fallback metrics
-- `/dashboard/resources/studio/` embedded Sanity Studio for resources, blog articles, education guides, and clinic news
 - `/dashboard/settings/` admin settings hub
 - `/dashboard/seo/` sitewide SEO fallbacks and schema fields
 - `/dashboard/activity/` most recent 25 changes
@@ -123,9 +122,7 @@ The dashboard Resources page also includes an AI Packet Import tool for uploadin
 
 ## Sanity Resources Studio
 
-Resource content is managed in the protected dashboard at `/dashboard/resources/studio`. The Studio is embedded with `next-sanity`, uses `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, and `NEXT_PUBLIC_SANITY_API_VERSION`, and public resource pages read published Sanity posts before falling back to legacy content.
-
-In Sanity project settings, add `https://nky.vet` and `http://localhost:3001` to CORS origins with authenticated requests enabled so the embedded Studio can authenticate.
+Content is edited in the hosted Sanity Studio (`/studio/` redirects there). Its code and content schemas live in `studio-veterinary-medical-center/`, not in this app. Public pages read published Sanity content using `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, and `NEXT_PUBLIC_SANITY_API_VERSION`, and fall back to static content.
 
 ## Deployment
 
